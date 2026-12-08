@@ -1,0 +1,849 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CountRnG: More Results</title>
+
+<style>
+  /* fonts: begin. Inter (The Inter Project Authors), SIL Open Font License 1.1, see media/fonts/OFL.txt. The files Google Fonts
+     served to Chrome 130 on 2026-12-08 for Inter 400-800, kept on this site so that no request goes to Google (make_assets/fetch_fonts.py). */
+  /* cyrillic-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(media/fonts/inter-cyrillic-ext.woff2) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  /* cyrillic */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(media/fonts/inter-cyrillic.woff2) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  /* greek-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(media/fonts/inter-greek-ext.woff2) format('woff2');
+    unicode-range: U+1F00-1FFF;
+  }
+  /* greek */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(media/fonts/inter-greek.woff2) format('woff2');
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+  }
+  /* vietnamese */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(media/fonts/inter-vietnamese.woff2) format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  /* latin-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(media/fonts/inter-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url(media/fonts/inter-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  /* cyrillic-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url(media/fonts/inter-cyrillic-ext.woff2) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  /* cyrillic */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url(media/fonts/inter-cyrillic.woff2) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  /* greek-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url(media/fonts/inter-greek-ext.woff2) format('woff2');
+    unicode-range: U+1F00-1FFF;
+  }
+  /* greek */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url(media/fonts/inter-greek.woff2) format('woff2');
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+  }
+  /* vietnamese */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url(media/fonts/inter-vietnamese.woff2) format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  /* latin-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url(media/fonts/inter-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url(media/fonts/inter-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  /* cyrillic-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(media/fonts/inter-cyrillic-ext.woff2) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  /* cyrillic */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(media/fonts/inter-cyrillic.woff2) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  /* greek-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(media/fonts/inter-greek-ext.woff2) format('woff2');
+    unicode-range: U+1F00-1FFF;
+  }
+  /* greek */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(media/fonts/inter-greek.woff2) format('woff2');
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+  }
+  /* vietnamese */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(media/fonts/inter-vietnamese.woff2) format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  /* latin-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(media/fonts/inter-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url(media/fonts/inter-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  /* cyrillic-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(media/fonts/inter-cyrillic-ext.woff2) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  /* cyrillic */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(media/fonts/inter-cyrillic.woff2) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  /* greek-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(media/fonts/inter-greek-ext.woff2) format('woff2');
+    unicode-range: U+1F00-1FFF;
+  }
+  /* greek */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(media/fonts/inter-greek.woff2) format('woff2');
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+  }
+  /* vietnamese */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(media/fonts/inter-vietnamese.woff2) format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  /* latin-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(media/fonts/inter-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 700;
+    font-display: swap;
+    src: url(media/fonts/inter-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  /* cyrillic-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url(media/fonts/inter-cyrillic-ext.woff2) format('woff2');
+    unicode-range: U+0460-052F, U+1C80-1C8A, U+20B4, U+2DE0-2DFF, U+A640-A69F, U+FE2E-FE2F;
+  }
+  /* cyrillic */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url(media/fonts/inter-cyrillic.woff2) format('woff2');
+    unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+  }
+  /* greek-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url(media/fonts/inter-greek-ext.woff2) format('woff2');
+    unicode-range: U+1F00-1FFF;
+  }
+  /* greek */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url(media/fonts/inter-greek.woff2) format('woff2');
+    unicode-range: U+0370-0377, U+037A-037F, U+0384-038A, U+038C, U+038E-03A1, U+03A3-03FF;
+  }
+  /* vietnamese */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url(media/fonts/inter-vietnamese.woff2) format('woff2');
+    unicode-range: U+0102-0103, U+0110-0111, U+0128-0129, U+0168-0169, U+01A0-01A1, U+01AF-01B0, U+0300-0301, U+0303-0304, U+0308-0309, U+0323, U+0329, U+1EA0-1EF9, U+20AB;
+  }
+  /* latin-ext */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url(media/fonts/inter-latin-ext.woff2) format('woff2');
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  }
+  /* latin */
+  @font-face {
+    font-family: 'Inter';
+    font-style: normal;
+    font-weight: 800;
+    font-display: swap;
+    src: url(media/fonts/inter-latin.woff2) format('woff2');
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  }
+  /* fonts: end */
+  /* Layout: a full-width title band whose background is made of our own 3D reconstructions, then one centred
+     column (video, abstract; result sections are added below later as two-column card grids).
+     Light page by choice: every video and figure is rendered on white. Type is Inter, the face used inside the video.
+     Colours are the ones used inside the video: ink, novel-view blue, input-view orange. */
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --panel: #f4f7fb;
+    --ink: #1c2128;
+    --ink-2: #59616d;
+    --ink-3: #8b919b;
+    --line: #dfe3e8;
+    --blue: #2a78d6;
+    --orange: #e8792b;
+    --font: "Inter", "Helvetica Neue", Arial, sans-serif;
+    --col: 62rem;
+    --col-text: 46rem;
+  }
+  [hidden] { display: none !important; }
+  html, body { margin: 0; }
+  img { max-width: 100%; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap {
+    max-width: var(--col);
+    margin-inline: auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+  }
+  a { color: var(--blue); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  :focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; border-radius: 4px; }
+
+  /* ---------- title band ---------- */
+  .hero {
+    --h-ink: var(--ink); --h-ink2: var(--ink-2); --h-rule: var(--blue);
+    position: relative; overflow: hidden; text-align: center;
+    background: var(--bg);
+    padding-block: 6.5rem 5rem;
+  }
+  .hero-bg { position: absolute; inset: 0; pointer-events: none; }
+  .mosaic { position: absolute; inset: 0; display: none; background: url("media/hero/mosaic.webp") center / cover no-repeat; }
+  .veil { position: absolute; inset: 0; display: none; }
+  .strip {
+    --sw: 2860px; --sh: 130px;
+    position: absolute; left: 0; right: 0; height: var(--sh); display: none;
+    background-repeat: repeat-x; background-size: var(--sw) var(--sh);
+    -webkit-mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+    mask-image: linear-gradient(to right, transparent 0, #000 14%, #000 86%, transparent 100%);
+  }
+  .strip-top { top: 2.25rem; background-image: url("media/hero/row_a.webp"); animation: drift-a 150s linear infinite; }
+  .strip-bottom { bottom: 2rem; background-image: url("media/hero/row_b.webp"); animation: drift-b 150s linear infinite; }
+  @keyframes drift-a { from { background-position: 0 0; } to { background-position: calc(-1 * var(--sw)) 0; } }
+  @keyframes drift-b { from { background-position: calc(-1 * var(--sw)) 0; } to { background-position: 0 0; } }
+  @media (max-width: 40rem) { .strip { --sw: 2112px; --sh: 96px; } }
+  @media (prefers-reduced-motion: reduce) { .strip { animation: none; } }
+
+  .hero-inner { position: relative; max-width: 72rem; }
+  .hero-card { margin-inline: auto; }
+  .title {
+    margin: 0;
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.55vw, 2.75rem);
+    line-height: 1.14;
+    letter-spacing: -0.024em;
+    color: var(--h-ink);
+    text-wrap: balance;
+  }
+  .title br { display: none; }
+  @media (min-width: 46rem) { .title br { display: inline; } }
+  .rule { width: 2.75rem; height: 3px; border-radius: 2px; background: var(--h-rule); margin: 1.6rem auto 1.45rem; }
+  .authors {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.3rem 2.25rem;
+    margin: 0; padding: 0; list-style: none;
+    font-size: 1.125rem; font-weight: 500; color: var(--h-ink);
+  }
+  .authors a { color: inherit; }
+  .authors sup, .affils sup { font-size: 0.7em; margin-left: 0.1em; }
+  .affils {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 0.2rem 1.5rem;
+    margin: 0.55rem 0 0; padding: 0; list-style: none;
+    font-size: 0.975rem; color: var(--h-ink2);
+  }
+  .author-note { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--h-ink2); }
+
+  /* style 2: two rows of full-colour reconstructions drifting slowly above and below a clean title */
+  .hero[data-hero="2"] { padding-block: 12.75rem 12.25rem; }
+  .hero[data-hero="2"] .strip { display: block; }
+  @media (max-width: 40rem) { .hero[data-hero="2"] { padding-block: 10.25rem 9.75rem; } }
+  /* style 4: the wall on a dark stage, white title */
+  .hero[data-hero="4"] { background: #12161c; --h-ink: #ffffff; --h-ink2: #a3adb9; --h-rule: #5aa2f0; padding-block: 7.5rem 6.5rem; }
+  .hero[data-hero="4"] .mosaic { display: block; opacity: 0.62; }
+  .hero[data-hero="4"] .veil {
+    display: block;
+    background: radial-gradient(ellipse 58% 62% at 50% 47%, rgba(18,22,28,0.95) 0%, rgba(18,22,28,0.8) 50%, rgba(18,22,28,0.12) 100%);
+  }
+
+  /* ---------- sections ---------- */
+  section { padding-block: 2.25rem; }
+  h2 { font-weight: 700; font-size: 1.5rem; line-height: 1.2; letter-spacing: -0.015em; margin: 0 0 1rem; text-align: center; }
+  .caption { margin: 0.7rem 0 0; text-align: center; color: var(--ink-2); font-size: 0.9rem; }
+
+  /* ---------- video ---------- */
+  .player { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #ffffff; }
+  .player video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #ffffff; }
+  .player:not(.native) video { cursor: pointer; }
+  .big-play {
+    position: absolute; left: 50%; top: calc((100% - 3rem) / 2); transform: translate(-50%, -50%);
+    width: 4.5rem; height: 4.5rem; border: 0; border-radius: 50%;
+    background: rgba(28,33,40,0.84); color: #ffffff; cursor: pointer;
+    display: grid; place-items: center;
+  }
+  .big-play:hover { background: var(--ink); }
+  .bar {
+    display: flex; align-items: center; gap: 0.35rem;
+    height: 3rem; box-sizing: border-box; padding: 0 0.5rem;
+    border-top: 1px solid var(--line); background: var(--bg);
+  }
+  .bar button {
+    flex: none; width: 2.25rem; height: 2.25rem; border: 0; border-radius: 8px;
+    background: none; color: var(--ink); cursor: pointer; display: grid; place-items: center;
+  }
+  .bar button:hover { background: var(--panel); }
+  .bar .time { flex: none; min-width: 5.75rem; text-align: center; font-size: 0.8125rem; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .bar input[type="range"] { flex: 1; min-width: 0; height: 1.25rem; margin: 0 0.35rem; accent-color: var(--ink); cursor: pointer; }
+  .player.native .bar, .player.native .big-play { display: none; }
+  .player:fullscreen { display: flex; flex-direction: column; border: 0; border-radius: 0; }
+  .player:fullscreen video { flex: 1; min-height: 0; aspect-ratio: auto; object-fit: contain; }
+
+  .chapters { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.45rem; margin: 0.9rem 0 0; }
+  .chapter {
+    font: inherit; font-size: 0.875rem; line-height: 1.2;
+    display: inline-flex; align-items: baseline; gap: 0.45rem;
+    padding: 0.4rem 0.75rem;
+    border: 1px solid var(--line); border-radius: 999px;
+    background: var(--bg); color: var(--ink); cursor: pointer;
+  }
+  .chapter .t { color: var(--ink-3); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+  .chapter:hover { border-color: var(--ink-3); }
+  .chapter[aria-current="true"] { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+  .chapter[aria-current="true"] .t { color: var(--line); }
+
+  /* ---------- result sections: rows of four compact square tiles ---------- */
+  .wrap.wide { max-width: 72rem; }
+  .results section { padding-block: 2.5rem 1.5rem; }
+  .sub { max-width: 42rem; margin: -0.4rem auto 1.1rem; text-align: center; color: var(--ink-2); font-size: 0.95rem; line-height: 1.55; }
+  .note { max-width: 46rem; margin: 1.1rem auto 0; text-align: center; color: var(--ink-3); font-size: 0.8125rem; line-height: 1.5; text-wrap: balance; }
+  .pills { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 0.35rem; margin: 0 0 1.4rem; }
+  .pills .lead { margin-right: 0.35rem; font-size: 0.8125rem; color: var(--ink-2); }
+  .pills button {
+    font: inherit; font-size: 0.8125rem; font-weight: 600; line-height: 1.2;
+    padding: 0.38rem 0.85rem; border: 1px solid var(--line); border-radius: 999px;
+    background: #ffffff; color: var(--ink-2); cursor: pointer;
+  }
+  .pills button:hover { border-color: var(--ink-3); color: var(--ink); }
+  .pills button[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: #ffffff; }
+  .pills button:disabled, .pills button:disabled:hover { border-color: var(--line); color: var(--ink-3); opacity: 0.45; cursor: not-allowed; }
+  .pills.tight { margin-bottom: 0.55rem; }        /* two rows of buttons that belong together */
+  .clip { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #ffffff; line-height: 0; }
+  .clip video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #ffffff; cursor: pointer; }
+  .clip .big-play { top: 50%; }
+  /* some clips carry a two-line note under the input views; the page prints that note itself, so it is covered here */
+  .clip-mask { position: absolute; left: 0; top: 60.5%; width: 20.8%; height: 14.5%; background: #ffffff; pointer-events: none; }
+  .sub.closeup { margin: 1.6rem auto 1rem; }
+  .pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.1rem; max-width: 52rem; margin-inline: auto; }
+  @media (max-width: 34rem) { .pair { grid-template-columns: minmax(0, 1fr); } }
+  .cap:empty { display: none; }
+  .more { display: flex; justify-content: center; margin: 2rem 0 0; }
+  .more a, .back a {
+    display: inline-flex; align-items: center; gap: 0.45rem; padding: 0.6rem 1.2rem; border-radius: 999px;
+    background: var(--ink); color: #ffffff; font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-decoration: none;
+  }
+  .more a:hover, .back a:hover { background: #000000; text-decoration: none; }
+  .subhero { padding-block: 3rem 0.5rem; text-align: center; }
+  .subhero h1 { margin: 1.1rem 0 0; font-weight: 700; font-size: clamp(1.5rem, 3vw, 2.1rem); line-height: 1.15; letter-spacing: -0.02em; }
+  .subhero p { margin: 0.5rem 0 0; color: var(--ink-2); }
+  .back a { background: #ffffff; color: var(--ink); border: 1px solid var(--line); padding: 0.45rem 1rem; font-size: 0.875rem; }
+  .back a:hover { background: var(--panel); }
+  .tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1.6rem 1.1rem; }
+  @media (max-width: 56rem) { .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .tile { margin: 0; min-width: 0; }
+  .stage { position: relative; line-height: 0; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #ffffff; }
+  .stage canvas { display: block; width: 100%; height: auto; }
+  .stage.cmp { cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none; }
+  .cmp-line { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: #ffffff; box-shadow: 0 0 0 1px rgba(28,33,40,0.22); pointer-events: none; }
+  .cmp-knob {
+    position: absolute; top: 50%; width: 1.75rem; height: 1.75rem; margin: -0.875rem 0 0 -0.875rem;
+    border-radius: 50%; background: #ffffff; color: var(--ink-2); box-shadow: 0 1px 6px rgba(28,33,40,0.28);
+    display: grid; place-items: center; pointer-events: none;
+  }
+  .chip {
+    position: absolute; padding: 0.2rem 0.5rem; border-radius: 5px;
+    font-size: 0.6875rem; font-weight: 700; line-height: 1.25; letter-spacing: 0.01em; pointer-events: none;
+    color: #ffffff; background: rgba(28,33,40,0.72);
+  }
+  .chip.l { left: 0.5rem; bottom: 0.5rem; }
+  .chip.r { right: 0.5rem; bottom: 0.5rem; background: var(--blue); }
+  .chip.tl { left: 0.5rem; top: 0.5rem; color: var(--ink-2); background: rgba(255,255,255,0.92); box-shadow: 0 0 0 1px var(--line); font-weight: 600; }
+  .cap { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; min-width: 0; padding: 0.55rem 0.15rem 0; font-size: 0.8125rem; line-height: 1.2; }
+  .cap .t { min-width: 0; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .cap .t.dim { font-weight: 500; color: var(--ink-3); }
+  .thumbs { flex: none; display: flex; align-items: center; gap: 3px; }
+  .thumbs span { margin-right: 0.3rem; font-size: 0.75rem; color: var(--ink-3); }
+  .thumbs img, .thumbs canvas { display: block; width: 1.75rem; height: 1.75rem; object-fit: cover; border: 1px solid var(--line); border-radius: 4px; background: #ffffff; }
+  @media (max-width: 34rem) {            /* phone: the name gets its own line, the small pictures go under it */
+    .cap { flex-wrap: wrap; row-gap: 0.35rem; }
+    .cap .t { flex: 1 1 100%; }
+    .cap .t.dim { display: none; }
+    .thumbs img, .thumbs canvas { width: 1.5rem; height: 1.5rem; }
+  }
+  /* ---------- in-the-wild: one draggable point cloud and a row of thumbnails (like the Interactive Demos of VGGT-Ω) ---------- */
+  .pc-stage { position: relative; border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #ffffff; aspect-ratio: 16 / 10; cursor: grab; touch-action: pan-y; }
+  .pc-stage:active { cursor: grabbing; }
+  .pc-stage canvas { position: absolute; inset: 0; display: block; width: 100%; height: 100%; }
+  .pc-stage .chip.tl { z-index: 1; }
+  .pc-status { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; color: var(--ink-3); font-size: 0.875rem; pointer-events: none; }
+  .pc-status:empty { display: none; }
+  .pc-thumbs { display: flex; gap: 0.7rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 0.95rem 0.2rem 0.35rem; }
+  .pc-thumb { flex: none; width: 6.25rem; padding: 0; border: 0; border-radius: 9px; background: #ffffff; cursor: pointer; scroll-snap-align: center; box-shadow: 0 0 0 1px var(--line); line-height: 0; }
+  .pc-thumb:first-child { margin-left: auto; }          /* centred while the row fits, scrollable when it does not */
+  .pc-thumb:last-child { margin-right: auto; }
+  .pc-thumb img { display: block; width: 100%; height: auto; aspect-ratio: 1; border-radius: 9px; opacity: 0.78; }
+  .pc-thumb:hover img, .pc-thumb[aria-pressed="true"] img { opacity: 1; }
+  .pc-thumb[aria-pressed="true"] { box-shadow: 0 0 0 2px var(--ink); }
+  @media (max-width: 40rem) { .pc-stage { aspect-ratio: 1; } .pc-thumb { width: 4.75rem; } }
+  #src-stash { position: absolute; left: 0; top: 0; width: 2px; height: 2px; overflow: hidden; opacity: 0.01; pointer-events: none; }
+  #src-stash video { width: 2px; height: 2px; }
+
+  .abstract { max-width: var(--col-text); margin-inline: auto; }
+  .abstract p { margin: 0; text-align: justify; hyphens: auto; }
+  footer { padding-block: 2rem 3.5rem; color: var(--ink-3); font-size: 0.85rem; text-align: center; }
+</style>
+</head>
+<body>
+<header class="subhero">
+  <div class="wrap">
+    <p class="back"><a href="index.html"><span aria-hidden="true">&larr;</span> CountRnG project page</a></p>
+    <h1>More results</h1>
+    <p>3D reconstruction comparison on more objects.</p>
+  </div>
+</header>
+<main>
+  <div class="results">
+  <section id="recon" aria-labelledby="recon-h">
+    <div class="wrap">
+      <h2 id="recon-h">3D reconstruction comparison</h2>
+      <p class="sub">LSRM, VGGT-&Omega;, ReconViaGen, RnG, ours and the ground truth, reconstructed from the same four unposed input views and turning together.</p>
+      <div class="pills" id="pills-recon" role="group" aria-label="Object"></div>
+      <div class="clip">
+        <video id="recon-video" muted loop playsinline preload="metadata"></video>
+        <div class="clip-mask"></div>
+        <button type="button" class="big-play" id="recon-play" aria-label="Play"><svg viewBox="0 0 24 24" width="30" height="30" aria-hidden="true"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></button>
+      </div>
+      <p class="note">LSRM uses ground-truth cameras. VGGT-&Omega; is aligned to the ground truth by a similarity transform for display.</p>
+    </div>
+  </section>
+
+  <section id="closeup" aria-labelledby="closeup-h">
+    <div class="wrap wide">
+      <h2 id="closeup-h">Detail comparison</h2>
+      <p class="sub">Compare fine details at one view. Pick a method and drag the divider; ours is on the right.</p>
+      <div class="pills" id="pills-look-method" role="group" aria-label="Method on the left"></div>
+      <div class="tiles" id="tiles-look"></div>
+    </div>
+  </section>
+  </div>
+</main>
+<footer><div class="wrap"></div></footer>
+<div id="src-stash" aria-hidden="true"></div>
+<script type="application/json" id="cases-data">{"cell": 492, "base": 1920, "thumb": 168, "recon": [{"title": "Castle blocks", "video": "media/cases/recon/01_castle_blocks_turn.mp4", "poster": "media/cases/recon/01_castle_blocks_turn.jpg", "stills": {"lsrm": "media/cases/recon/01_castle_blocks_k_lsrm.jpg", "vo": "media/cases/recon/01_castle_blocks_k_vo.jpg", "rvg": "media/cases/recon/01_castle_blocks_k_rvg.jpg", "rng": "media/cases/recon/01_castle_blocks_k_rng.jpg", "ours": "media/cases/recon/01_castle_blocks_k_ours.jpg", "gt": "media/cases/recon/01_castle_blocks_k_gt.jpg"}, "more": true}, {"title": "Dragonfly saucer", "video": "media/cases/recon/02_dragonfly_saucer_turn.mp4", "poster": "media/cases/recon/02_dragonfly_saucer_turn.jpg", "stills": {"lsrm": "media/cases/recon/02_dragonfly_saucer_k_lsrm.jpg", "vo": "media/cases/recon/02_dragonfly_saucer_k_vo.jpg", "rvg": "media/cases/recon/02_dragonfly_saucer_k_rvg.jpg", "rng": "media/cases/recon/02_dragonfly_saucer_k_rng.jpg", "ours": "media/cases/recon/02_dragonfly_saucer_k_ours.jpg", "gt": "media/cases/recon/02_dragonfly_saucer_k_gt.jpg"}, "more": true}, {"title": "Slip-on shoe", "video": "media/cases/recon/04_slip_on_shoe_turn.mp4", "poster": "media/cases/recon/04_slip_on_shoe_turn.jpg", "stills": {"lsrm": "media/cases/recon/04_slip_on_shoe_k_lsrm.jpg", "vo": "media/cases/recon/04_slip_on_shoe_k_vo.jpg", "rvg": "media/cases/recon/04_slip_on_shoe_k_rvg.jpg", "rng": "media/cases/recon/04_slip_on_shoe_k_rng.jpg", "ours": "media/cases/recon/04_slip_on_shoe_k_ours.jpg", "gt": "media/cases/recon/04_slip_on_shoe_k_gt.jpg"}, "more": true}, {"title": "Pounding toy", "video": "media/cases/recon/16_pounding_toy_turn.mp4", "poster": "media/cases/recon/16_pounding_toy_turn.jpg", "stills": {"lsrm": "media/cases/recon/16_pounding_toy_k_lsrm.jpg", "vo": "media/cases/recon/16_pounding_toy_k_vo.jpg", "rvg": "media/cases/recon/16_pounding_toy_k_rvg.jpg", "rng": "media/cases/recon/16_pounding_toy_k_rng.jpg", "ours": "media/cases/recon/16_pounding_toy_k_ours.jpg", "gt": "media/cases/recon/16_pounding_toy_k_gt.jpg"}, "more": true}], "nvs": [], "real": [], "wild": []}</script>
+<script>
+  /* Result tiles. Nothing is re-encoded for the page: a tile draws the square cell it needs out of an existing
+     composite video (played in a hidden, muted <video>) onto a canvas. Each tile first shows the same cell from a
+     still frame of that video, so it is never empty, and switches to the moving video once it plays.
+     A video only plays while one of its tiles is near the screen. */
+  (function () {
+    var DATA = JSON.parse(document.getElementById('cases-data').textContent), T = DATA.cell, BASE = DATA.base, TH = DATA.thumb;
+    var stash = document.getElementById('src-stash'), pool = {};
+    var kicks = [];                                  /* if the browser refused to start the muted videos by itself, the first tap anywhere starts them */
+    document.addEventListener('pointerdown', function () { kicks.forEach(function (k) { k(); }); }, { passive: true });
+    var still = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+    var KNOB = '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    function el(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+    function wide(f) { return f.videoWidth || f.naturalWidth || 0; }
+
+    /* one hidden, muted video per (file, time range); tiles subscribe to its frames */
+    function source(src, a, b) {
+      var key = src + '|' + a + '|' + b;
+      if (pool[key]) return pool[key];
+      var v = document.createElement('video'), subs = [], users = 0, raf = 0, ranged = (a != null), done = false;
+      v.muted = true; v.defaultMuted = true; v.playsInline = true; v.setAttribute('muted', ''); v.setAttribute('playsinline', '');
+      v.preload = 'none'; v.loop = !ranged; v.src = src;
+      stash.appendChild(v);
+      function play() { var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      function tick() {
+        raf = 0;
+        /* loop over the time range; never start a new seek while one is still running (that would stall the video for good) */
+        if (ranged && !v.seeking && v.readyState >= 1 && (v.currentTime >= b - 0.045 || v.currentTime < a - 0.1)) { try { v.currentTime = a; } catch (e) {} }
+        if (v.readyState >= 2 && v.videoWidth > 0 && !v.seeking && (!ranged || v.currentTime >= a - 0.1)) {
+          for (var i = 0; i < subs.length; i++) { try { subs[i](v); } catch (e) {} }
+          if (still && !done) { done = true; v.pause(); }
+        }
+        if (users > 0 && !(still && done)) raf = requestAnimationFrame(tick);
+      }
+      kicks.push(function () { if (users > 0 && v.paused && !(still && done)) play(); });
+      return (pool[key] = {
+        add: function (f) { subs.push(f); },
+        kick: function () { if (users > 0 && v.paused && !(still && done)) play(); },      /* called on a tap, in case autoplay was refused */
+        use: function (on) {
+          users = Math.max(0, users + (on ? 1 : -1));
+          if (users > 0) { if (!(still && done)) play(); if (!raf) raf = requestAnimationFrame(tick); }
+          else { v.pause(); }
+        }
+      });
+    }
+    var io = ('IntersectionObserver' in window) ? new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.target._vis) e.target._vis(e.isIntersecting); });
+    }, { rootMargin: '300px 0px' }) : null;
+    function watch(node, fn) {
+      var on = false;
+      node._vis = function (x) { if (x !== on) { on = x; fn(x); } };
+      node._on = function () { return on; };
+      if (io) io.observe(node); else node._vis(true);
+    }
+    function pills(host, lead, opts, start, pick) {
+      if (!host) return { mark: function () {}, disable: function () {} };
+      if (lead) host.appendChild(el('span', 'lead', lead));
+      var bs = opts.map(function (o, i) {
+        var b = el('button', null, o.label); b.type = 'button';
+        b.addEventListener('click', function () { set(i); });
+        host.appendChild(b); return b;
+      });
+      function set(i) { bs.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); }); pick(opts[i]); }
+      set(start);
+      return {
+        mark: function (i) { bs.forEach(function (b, j) { b.setAttribute('aria-pressed', j === i ? 'true' : 'false'); }); },
+        disable: function (i, on) { bs[i].disabled = on; bs[i].title = on ? (opts[i].why || '') : ''; }
+      };
+    }
+
+    /* a square tile: a canvas, and a caption line under it */
+    function tile(size) {
+      var fig = el('figure', 'tile'), stage = el('div', 'stage'), cv = el('canvas'), cap = el('figcaption', 'cap');
+      cv.width = size; cv.height = size;
+      stage.appendChild(cv); fig.appendChild(stage); fig.appendChild(cap);
+      return { fig: fig, stage: stage, cv: cv, ctx: cv.getContext('2d'), cap: cap };
+    }
+    /* add a draggable divider to a tile; redraw() is called when it moves */
+    function divider(t, redraw) {
+      var line = el('div', 'cmp-line'), knob = el('div', 'cmp-knob'), lab = [el('span', 'chip l'), el('span', 'chip r')], s = 0.5, drag = false, box = t.stage;
+      box.className += ' cmp'; knob.innerHTML = KNOB;
+      [line, knob, lab[0], lab[1]].forEach(function (x) { box.appendChild(x); });
+      function place() { line.style.left = (s * 100) + '%'; knob.style.left = (s * 100) + '%'; box.setAttribute('aria-valuenow', Math.round(s * 100)); }
+      function to(x) { var r = box.getBoundingClientRect(); if (r.width > 0) { s = Math.max(0, Math.min(1, (x - r.left) / r.width)); place(); redraw(); } }
+      box.addEventListener('pointerdown', function (e) { drag = true; try { box.setPointerCapture(e.pointerId); } catch (err) {} to(e.clientX); });
+      box.addEventListener('pointermove', function (e) { if (drag) to(e.clientX); });
+      box.addEventListener('pointerup', function () { drag = false; });
+      box.addEventListener('pointercancel', function () { drag = false; });
+      box.addEventListener('keydown', function (e) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') { s = Math.max(0, Math.min(1, s + (e.key === 'ArrowLeft' ? -0.05 : 0.05))); place(); redraw(); e.preventDefault(); }
+      });
+      box.tabIndex = 0; box.setAttribute('role', 'slider'); box.setAttribute('aria-label', 'Comparison divider');
+      box.setAttribute('aria-valuemin', '0'); box.setAttribute('aria-valuemax', '100');
+      place();
+      return { split: function () { return s; }, labels: function (l, r) { lab[0].textContent = l; lab[1].textContent = r; } };
+    }
+    /* draw the slice x0..x1 (fractions of the width) of one square cell of a frame; cell = [x, y] on a BASE-wide frame */
+    function drawCell(ctx, f, cell, x0, x1, size) {
+      var k = wide(f) / BASE;
+      if (!k || x1 - x0 < 0.002) return;
+      ctx.drawImage(f, (cell[0] + T * x0) * k, cell[1] * k, T * (x1 - x0) * k, T * k, size * x0, 0, size * (x1 - x0), size);
+    }
+    function caption(t, text, dim, thumbs) {
+      t.cap.appendChild(el('span', dim ? 't dim' : 't', text));
+      if (thumbs) t.cap.appendChild(thumbs);
+    }
+    function thumbsFromFiles(list, lead) {
+      var box = el('span', 'thumbs');
+      if (lead) box.appendChild(el('span', null, lead));
+      list.forEach(function (u) { var im = el('img'); im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.src = u; box.appendChild(im); });
+      return box;
+    }
+    function thumbsFromFrame(list) {            /* the four input photos, cut out of a still frame */
+      var box = el('span', 'thumbs'), cvs = list.map(function () { var c = el('canvas'); c.width = 84; c.height = 84; box.appendChild(c); return c; });
+      return { box: box, draw: function (f) {
+        var k = wide(f) / BASE; if (!k) return;
+        list.forEach(function (p, i) { cvs[i].getContext('2d').drawImage(f, p[0] * k, p[1] * k, TH * k, TH * k, 0, 0, 84, 84); });
+      } };
+    }
+    /* a tile fed by a video: shows a still frame first, then the playing video */
+    function liveTile(c, paint, onStill) {
+      var t = tile(T), frame = null, src = source(c.video, c.a == null ? null : c.a, c.b == null ? null : c.b), asked = false;
+      function redraw() { if (frame) { t.ctx.clearRect(0, 0, T, T); paint(t.ctx, frame); } }
+      src.add(function (v) { frame = v; if (t.fig._on()) redraw(); });
+      watch(t.fig, function (on) {
+        if (on && !asked) {
+          asked = true;
+          var im = new Image();
+          im.onload = function () { if (!frame) { frame = im; redraw(); } if (onStill) onStill(im); };
+          im.src = c.poster;
+        }
+        src.use(on);
+      });
+      t.stage.addEventListener('pointerdown', function () { src.kick(); });
+      t.redraw = redraw;
+      return t;
+    }
+
+    function compareTile(c, left, leftLabel, rightLabel) {
+      var dv, t = liveTile(c, function (ctx, f) {
+        var s = dv.split();
+        drawCell(ctx, f, c.cells[left], 0, s, T); drawCell(ctx, f, c.cells.ours, s, 1, T);
+      }, c.inputsAt ? function (im) { th.draw(im); } : null);
+      var th = c.inputsAt ? thumbsFromFrame(c.inputsAt) : null;
+      dv = divider(t, function () { t.redraw(); });
+      dv.labels(leftLabel, rightLabel);
+      t.setLeft = function (o) { left = o.key; dv.labels(o.label, rightLabel); t.redraw(); };
+      t.thumbs = th;
+      return t;
+    }
+    /* a novel-view tile: one method's image (or depth error) left of the divider, ours right of it.
+       c.rgb / c.err map a method key to an image; images load when the tile first comes into view, and only the pair on show */
+    function imageTile(c) {
+      var t = tile(512), cache = {}, pair = null, want = null, seen = false, dv;
+      function get(u) {
+        if (!cache[u]) { var x = new Image(); x.decoding = 'async'; x.onload = function () { if (pair && pair.indexOf(x) >= 0) redraw(); }; x.src = u; cache[u] = x; }
+        return cache[u];
+      }
+      function redraw() {
+        if (!pair || !pair[0].naturalWidth || !pair[1].naturalWidth) return;      /* keep the old picture until the new pair is in */
+        var s = dv.split(), w = pair[0].naturalWidth, h = pair[0].naturalHeight;
+        t.ctx.clearRect(0, 0, 512, 512);
+        if (s > 0.002) t.ctx.drawImage(pair[0], 0, 0, w * s, h, 0, 0, 512 * s, 512);
+        if (s < 0.998) t.ctx.drawImage(pair[1], w * s, 0, w * (1 - s), h, 512 * s, 0, 512 * (1 - s), 512);
+      }
+      function load() { if (want && seen) { var set = c[want.mode]; pair = [get(set[want.key]), get(set.ours)]; redraw(); } }
+      dv = divider(t, redraw);
+      caption(t, c.title, false, null);
+      watch(t.fig, function (on) { if (on && !seen) { seen = true; load(); } });
+      t.show = function (mode, m) { want = { mode: mode, key: m.key }; dv.labels(m.label, 'Ours'); load(); };
+      return t;
+    }
+    function mount(id, ts) { var g = document.getElementById(id); if (g) ts.forEach(function (t) { g.appendChild(t.fig); }); return ts; }
+
+    /* 3D comparison, in two separate sections:
+       (1) one existing clip with all six results turning together, buttons switch the object;
+       (2) one view of every object as large still images side by side: a method against ours with a divider, buttons switch the method. */
+    (function () {
+      var v = document.getElementById('recon-video'), list = DATA.recon, cur = -1, seen = false, want = true;
+      var METHODS = [{ key: 'lsrm', label: 'LSRM' }, { key: 'vo', label: 'VGGT-\u03A9' }, { key: 'rvg', label: 'ReconViaGen' }, { key: 'rng', label: 'RnG' }];
+      function play() { if (still) return; var p = v.play(); if (p && p.catch) p.catch(function () {}); }
+      /* (2) the close-ups */
+      function stillTile(c) {          /* the two images load when the tile first comes near the screen (2026-12-08: they used to load with the page) */
+        var t = tile(960), im = null, dv, want = null, seen = false;
+        function redraw() {
+          if (!im || !im[0].naturalWidth || !im[1].naturalWidth) return;
+          var s = dv.split(), w = im[0].naturalWidth, h = im[0].naturalHeight;
+          t.ctx.clearRect(0, 0, 960, 960);
+          if (s > 0.002) t.ctx.drawImage(im[0], 0, 0, w * s, h, 0, 0, 960 * s, 960);
+          if (s < 0.998) t.ctx.drawImage(im[1], w * s, 0, w * (1 - s), h, 960 * s, 0, 960 * (1 - s), 960);
+        }
+        function load() {
+          if (!want || !seen) return;
+          var a = [new Image(), new Image()]; im = a;
+          a.forEach(function (x) { x.onload = function () { if (im === a) redraw(); }; });
+          a[0].src = c.stills[want.key]; a[1].src = c.stills.ours;
+        }
+        dv = divider(t, redraw);
+        caption(t, c.title, false, null);
+        watch(t.fig, function (on) { if (on && !seen) { seen = true; load(); } });
+        t.setMethod = function (m) { want = m; dv.labels(m.label, 'Ours'); load(); };
+        return t;
+      }
+      var looks = mount('tiles-look', list.map(stillTile));
+      pills(document.getElementById('pills-look-method'), 'Left side', METHODS, 1, function (o) { looks.forEach(function (t) { t.setMethod(o); }); });
+      /* (1) the clip */
+      function choose(i) {
+        if (i === cur) return;
+        cur = i; v.poster = list[i].poster; v.src = list[i].video; v.load();
+        if (seen && want) play();
+      }
+      pills(document.getElementById('pills-recon'), null, list.map(function (c, i) { return { label: c.title, i: i }; }), 0, function (o) { choose(o.i); });
+      /* no control bar (it would cover the method names): a click pauses or resumes, and a play button shows whenever the clip is not playing */
+      var btn = document.getElementById('recon-play');
+      function toggle() { if (v.paused) { want = true; var p = v.play(); if (p && p.catch) p.catch(function () {}); } else { want = false; v.pause(); } }
+      function mark() { btn.hidden = !v.paused; }
+      v.addEventListener('click', toggle); btn.addEventListener('click', toggle);
+      v.addEventListener('play', mark); v.addEventListener('pause', mark); mark();
+      watch(v, function (on) { seen = on; if (on) { if (want) play(); } else v.pause(); });
+    })();
+
+    /* novel views: one row picks what to show (image or depth error), one row picks the method left of the divider.
+       LagerNVS predicts no depth: in the depth view its button is greyed out and RnG stands in, and the choice comes back in the image view */
+    (function () {
+      var M = [{ key: 'lager', label: 'LagerNVS', depth: false, why: 'LagerNVS predicts RGB only' }, { key: 'rng', label: 'RnG', depth: true }];
+      var RNG = 1, mode = 'rgb', want = RNG, row = null;
+      var tiles = mount('tiles-nvs', DATA.nvs.map(imageTile));
+      function apply() {
+        var i = (mode === 'err' && !M[want].depth) ? RNG : want;
+        row.mark(i);
+        M.forEach(function (m, j) { row.disable(j, mode === 'err' && !m.depth); });
+        tiles.forEach(function (t) { t.show(mode, M[i]); });
+      }
+      row = pills(document.getElementById('pills-nvs-method'), 'Left side', M, RNG, function (o) { want = M.indexOf(o); if (row) apply(); });
+      pills(document.getElementById('pills-nvs'), null, [{ key: 'rgb', label: 'Novel view' }, { key: 'err', label: 'Depth error' }], 0, function (o) { mode = o.key; apply(); });
+    })();
+
+    mount('tiles-real', DATA.real.map(function (c) {
+      var t = compareTile(c, 'vo', 'VGGT-Ω', 'Ours');
+      t.stage.appendChild(el('span', 'chip tl', c.tag));
+      caption(t, 'Input views', true, t.thumbs.box);
+      return t;
+    }));
+  })();
+</script>
+</body>
+</html>

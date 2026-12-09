@@ -365,7 +365,7 @@
 
   /* ---------- title band ---------- */
   .hero {
-    --h-ink: var(--ink); --h-ink2: var(--ink-2); --h-rule: var(--blue);
+    --h-ink: var(--ink); --h-ink2: var(--ink-2); --h-rule: var(--blue); --h-btn: #ffffff;
     position: relative; overflow: hidden; text-align: center;
     background: var(--bg);
     padding-block: 6.5rem 5rem;
@@ -414,13 +414,22 @@
     font-size: 0.975rem; color: var(--h-ink2);
   }
   .author-note { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--h-ink2); }
+  /* Paper / Code buttons under the authors (2026-12-09): the page's pill buttons, filled with the title ink; the text takes the
+     band's background colour (--h-btn: white on style 2, dark on style 4). Paper has no link until the arXiv page exists. */
+  .hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1.6rem 0 0; }
+  .hero-links a {
+    display: inline-flex; align-items: center; padding: 0.6rem 1.35rem; border-radius: 999px;
+    background: var(--h-ink); color: var(--h-btn); font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-decoration: none;
+  }
+  .hero-links a[href]:hover { opacity: 0.85; text-decoration: none; }
+  .hero-links a:not([href]) { cursor: default; }
 
   /* style 2: two rows of full-colour reconstructions drifting slowly above and below a clean title */
   .hero[data-hero="2"] { padding-block: 12.75rem 12.25rem; }
   .hero[data-hero="2"] .strip { display: block; }
   @media (max-width: 40rem) { .hero[data-hero="2"] { padding-block: 10.25rem 9.75rem; } }
   /* style 4: the wall on a dark stage, white title */
-  .hero[data-hero="4"] { background: #12161c; --h-ink: #ffffff; --h-ink2: #a3adb9; --h-rule: #5aa2f0; padding-block: 7.5rem 6.5rem; }
+  .hero[data-hero="4"] { background: #12161c; --h-ink: #ffffff; --h-ink2: #a3adb9; --h-rule: #5aa2f0; --h-btn: #12161c; padding-block: 7.5rem 6.5rem; }
   .hero[data-hero="4"] .mosaic { display: block; opacity: 0.62; }
   .hero[data-hero="4"] .veil {
     display: block;

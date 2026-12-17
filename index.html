@@ -416,7 +416,7 @@
   }
   .author-note { margin: 0.5rem 0 0; font-size: 0.875rem; color: var(--h-ink2); }
   /* Paper / Code buttons under the authors (2026-12-09): the page's pill buttons, filled with the title ink; the text takes the
-     band's background colour (--h-btn: white on style 2, dark on style 4). Paper has no link until the arXiv page exists. */
+     band's background colour (--h-btn: white on style 2, dark on style 4). Paper links to the arXiv abstract page (2026-12-17). */
   .hero-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.75rem; margin: 1.6rem 0 0; }
   .hero-links a {
     display: inline-flex; align-items: center; padding: 0.6rem 1.35rem; border-radius: 999px;
@@ -570,6 +570,14 @@
 
   .abstract { max-width: var(--col-text); margin-inline: auto; }
   .abstract p { margin: 0; text-align: justify; hyphens: auto; }
+  /* BibTeX entry at the end of the page (2026-12-17): the fields of the entry that arXiv exports */
+  .bibtex {
+    max-width: var(--col-text); margin: 0 auto; padding: 1rem 1.25rem; box-sizing: border-box;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    font-size: 0.8125rem; line-height: 1.6; color: var(--ink); text-align: left; white-space: pre; overflow-x: auto;
+  }
+  .bibtex code { font: inherit; }
   footer { padding-block: 2rem 3.5rem; color: var(--ink-3); font-size: 0.85rem; text-align: center; }
 </style>
 </head>
@@ -587,9 +595,9 @@
     <div class="hero-card">
       <h1 class="title">CountRnG: Make Every Training Sample Count<br> in Unified 3D Reconstruction</h1>
       <div class="rule"></div>
-      <ul class="authors"><li><a href="https://scholar.google.com/citations?user=pfzhh0IAAAAJ">Zhelun Shen</a></li><li><a href="https://scholar.google.com/citations?user=OefyYf0AAAAJ">Junpeng Jing</a></li><li><a href="https://scholar.google.com/citations?user=suaDwBQAAAAJ">Shangchen Zhou</a></li><li><a href="https://scholar.google.com/citations?user=Z_UoQFsAAAAJ">Jiankang Deng</a></li></ul><ul class="affils"><li>Imperial College London</li></ul>
+      <ul class="authors"><li><a href="https://scholar.google.com/citations?user=pfzhh0IAAAAJ">Zhelun Shen</a></li><li><a href="https://scholar.google.com/citations?user=OefyYf0AAAAJ">Junpeng Jing</a></li><li><a href="https://scholar.google.com/citations?user=suaDwBQAAAAJ">Shangchen Zhou</a></li><li><a href="https://scholar.google.com/citations?user=Z_UoQFsAAAAJ">Jiankang Deng</a></li></ul><ul class="affils"><li>MVP Lab &amp; Imperial College London</li></ul>
       <nav class="hero-links" aria-label="Paper and code">
-        <a role="link" aria-disabled="true" title="arXiv link coming soon">Paper</a>
+        <a href="https://arxiv.org/abs/2612.24299">Paper</a>
         <a href="https://github.com/gallenszl/CountRnG">Code</a>
       </nav>
     </div>
@@ -829,6 +837,21 @@
   }
 </script>
   </div>
+
+  <section id="bibtex" aria-labelledby="bibtex-h">
+    <div class="wrap">
+      <h2 id="bibtex-h">BibTeX</h2>
+      <pre class="bibtex"><code>@misc{shen2026countrng,
+  title={CountRnG: Make Every Training Sample Count in Unified 3D Reconstruction},
+  author={Zhelun Shen and Junpeng Jing and Shangchen Zhou and Jiankang Deng},
+  year={2026},
+  eprint={2612.24299},
+  archivePrefix={arXiv},
+  primaryClass={cs.CV},
+  url={https://arxiv.org/abs/2612.24299},
+}</code></pre>
+    </div>
+  </section>
 </main>
 
 <footer>
